@@ -695,12 +695,11 @@ class MelBandRoformer(Module):
 
         recon_audio = rearrange(recon_audio, '(b n s) t -> b n s t', b=batch, s=self.audio_channels, n=num_stems)
 
-        if num_stems == 1:
-            recon_audio = rearrange(recon_audio, 'b 1 s t -> b s t')
-
         # if a target is passed in, calculate loss for learning
 
         if not exists(target):
+            if num_stems == 1:
+                recon_audio = rearrange(recon_audio, 'b 1 s t -> b s t')
             return recon_audio
 
         if self.num_stems > 1:
